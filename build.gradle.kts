@@ -1,6 +1,9 @@
+import sun.jvmstat.monitor.MonitoredVmUtil.mainClass
+
 plugins {
     kotlin("jvm") version "2.4.21"
     kotlin("plugin.serialization") version "2.4.21"
+    application
 }
 
 group = "org.example"
@@ -24,4 +27,8 @@ kotlin {
     jvmToolchain {
         languageVersion.set(JavaLanguageVersion.of(17))
     }
+}
+
+application {
+    mainClass = "main.kotlin.MainKt"
 }

@@ -28,7 +28,7 @@ fun decodeSpending(): MutableList<Day> {
 
 fun commandFour(): Int {
     println("Invalid command. If you need help, type \"0\" in the command.")
-    return 0
+    return 1
 }
 
 fun readDay(dateString: String): String {
@@ -51,8 +51,8 @@ fun commandManager(command: String): Int {
         "exit", "ex", "-1" -> -1
         "help", "hp", "0" -> 0
         "read", "rd", "1" -> 1
-        "write", "wrt", "2" -> 2
-        "tabulate", "tbl", "3" -> 3
+        "write", "wr", "2" -> 2
+        "tabulate", "tb", "3" -> 3
         else -> 4
     }
     return cmd

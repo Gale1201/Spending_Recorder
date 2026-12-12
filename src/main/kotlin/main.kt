@@ -1,18 +1,28 @@
 package main.kotlin
 
+fun exit(): Int {
+    println("Program exited successfully")
+    return 0
+}
+
+fun pass(): Int {
+    return 1
+}
+
 fun main() {
+    var status = 0
     while (true) {
         println("Enter any command:")
         val cmd = commandManager(readln())
 
-        if (cmd == -1) {
-            println("Program exited successfully")
-            break
+        status = when (cmd) {
+            -1 -> exit()
+            0 -> help()
+            1 -> read()
+            2 -> saveSpending(write(decodeSpending()))
+            3 -> pass()
+            else -> commandFour()
         }
-        if (cmd == 2) {
-            saveSpending(write(decodeSpending()))}
-        else if (cmd == 4) {
-            commandFour()}
+        if (status == 0) break
     }
-
 }

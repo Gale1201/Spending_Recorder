@@ -9,10 +9,10 @@ fun saveSpending(expenses: MutableList<Day>): Int {
     Files.createDirectories(filePath.parent) // if dont exist
     Files.writeString(filePath, jsonStr)
 
-    return 0
+    return 1
 }
 
-fun write(Days: MutableList<Day>): MutableList<Day> {
+fun write(days: MutableList<Day>): MutableList<Day> {
 
     fun askAmount(): Int { // ask amount
         var amount: Float
@@ -46,10 +46,10 @@ fun write(Days: MutableList<Day>): MutableList<Day> {
     val deconstructedDate = readDay(keyInDate)
     val day: Day
 
-    val indexOfDay = Days.indexOfFirst { it.date == deconstructedDate }
+    val indexOfDay = days.indexOfFirst { it.date == deconstructedDate }
     if (indexOfDay == -1) {
         day = Day(deconstructedDate, 0, mutableMapOf())
-    } else { day = Days[indexOfDay] }
+    } else { day = days[indexOfDay] }
 
     var amountSen: Int
 
@@ -89,10 +89,10 @@ fun write(Days: MutableList<Day>): MutableList<Day> {
         else {continue}
     }
     if (indexOfDay == -1) {
-        Days.add(day)
+        days.add(day)
     } else {
-        Days[indexOfDay] = day
+        days[indexOfDay] = day
     }
 
-    return Days
+    return days
 }
