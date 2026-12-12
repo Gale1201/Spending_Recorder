@@ -10,7 +10,7 @@ fun pass(): Int {
 }
 
 fun main() {
-    var status = 0
+    var status: Int
     while (true) {
         println("Enter any command:")
         val cmd = commandManager(readln())

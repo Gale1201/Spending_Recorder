@@ -14,6 +14,7 @@ val filePath: Path = Path.of("data","expenses.json")
 @Serializable
 data class Day (
     val date: String,
+    val week: String,
     var totalSen: Int,
     var spending: MutableMap<String, Int>,
 )
@@ -31,7 +32,7 @@ fun commandFour(): Int {
     return 1
 }
 
-fun readDay(dateString: String): String {
+fun readDate(dateString: String): String {
     var deconstructedDate: String?
 
     if (dateString == "") { // default value
