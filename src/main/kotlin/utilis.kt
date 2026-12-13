@@ -1,5 +1,6 @@
 package main.kotlin
 
+import java.time.temporal.WeekFields
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
@@ -15,6 +16,7 @@ val filePath: Path = Path.of("data","expenses.json")
 data class Day (
     val date: String,
     val week: String,
+    val year: String,
     var totalSen: Int,
     var spending: MutableMap<String, Int>,
 )
@@ -32,19 +34,41 @@ fun commandFour(): Int {
     return 1
 }
 
-fun readDate(dateString: String): String {
+fun getDate(dateString: String): String {
     var deconstructedDate: String?
 
     if (dateString == "") { // default value
         val today = LocalDate.now()
         deconstructedDate = DateTimeFormatter.ofPattern("dd.MM.yyyy").format(today)
     } else {
-        val givenDate = dateString.split("/","\\")
+        val givenDate = dateString.split("/","\\","-")
         val day = givenDate[0]; val month = givenDate[1]; val year = givenDate[2]
 
         deconstructedDate = "$day.$month.$year"
     }
     return deconstructedDate
+}
+
+fun getWeek(dateString: String): String {
+    var chosenDay: LocalDate = LocalDate.now()
+    if (dateString != "") { // if date is given
+        val givenDate = dateString.split("/","\\","-")
+        val day = givenDate[0]; val month = givenDate[1]; val year = givenDate[2]
+
+        val date = "$year-$month-$day"
+        chosenDay = LocalDate.parse(date)
+    }
+    val sWeekFields = WeekFields.of(java.time.DayOfWeek.MONDAY, 1)
+    val week = chosenDay.get(sWeekFields.weekOfYear())
+    return week.toString()
+}
+
+fun getYear(dateString: String): String {
+    if (dateString != "") {
+        val givenDate = dateString.split("/","\\","-")
+        return givenDate[2]
+    }
+    return LocalDate.now().year.toString()
 }
 
 fun commandManager(command: String): Int {

@@ -43,12 +43,12 @@ fun write(days: MutableList<Day>): MutableList<Day> {
 
     println("Please key in a date in the format [DD\\MM\\YYYY]. Entering nothing will default to today.")
     val keyInDate = readln()
-    val deconstructedDate = readDate(keyInDate)
+    val deconstructedDate = getDate(keyInDate)
     val day: Day
 
     val indexOfDay = days.indexOfFirst { it.date == deconstructedDate }
     if (indexOfDay == -1) {
-        day = Day(deconstructedDate, 0, mutableMapOf())
+        day = Day(deconstructedDate, getWeek(""), getYear("") ,0, mutableMapOf())
     } else { day = days[indexOfDay] }
 
     var amountSen: Int

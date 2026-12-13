@@ -21,6 +21,7 @@ fun main() {
             1 -> read()
             2 -> saveSpending(write(decodeSpending()))
             3 -> pass()
+            4 -> pass()
             else -> commandFour()
         }
         if (status == 0) break
