@@ -26,23 +26,70 @@ data class Day (
 data class WeekBudget (
     val week: String,
     val year: String,
-    val budgetSen: Int,
+    var budgetSen: Int,
 )
 
-fun decodeSpending(): MutableList<Day> {
-    if (!Files.exists(expenseFilePath)) {
+fun chooseWeek(): List<String> {
+    val week: String; val year: String
+    while (true) {
+        println(
+            "Please key in one of the following to choose a week:\n" +
+                    "A week identifier in the format [MM\\yyyy] where the week identifier is an integer from 1 - 52. [e.g. 16\\2026 means 16th week of 2026] OR\n" +
+                    "A date in the format [DD\\MM\\YYYY], at which the week of that given day will be chosen. Entering nothing will default to this week."
+        )
+        val chosenIdentifier = readln()
+        val deconstructedIdentifier = chosenIdentifier.split("/", "\\", "-")
+
+        when (deconstructedIdentifier.size) {
+            3 -> { //date identifier
+                week = getWeek(chosenIdentifier)
+                year = deconstructedIdentifier[2]
+                break
+            }
+
+            2 -> { //week identifier
+                week = deconstructedIdentifier[0]
+                year = deconstructedIdentifier[1]
+                break
+            }
+
+            1 -> {
+                week = getWeek("")
+                year = getYear("")
+                break
+            }
+
+            else -> {
+                println("Incorrect Identifier. Please try again.\n")
+            }
+        }
+    }
+    return listOf(week, year)
+}
+
+fun decodeSpending(filepath: Path = expenseFilePath): MutableList<Day> {
+    if (!Files.exists(filepath)) {
         return mutableListOf()
     }
-    val jsonString = Files.readString(expenseFilePath)
+    val jsonString = Files.readString(filepath)
     return Json.decodeFromString(jsonString)
 }
 
-fun commandFour(): Int {
+fun decodeBudget(filepath: Path = budgetFilePath): MutableList<WeekBudget> {
+    if (!Files.exists(filepath)) {
+        return mutableListOf()
+    }
+    val jsonString = Files.readString(filepath)
+    return Json.decodeFromString(jsonString)
+}
+
+fun commandFive(): Int {
     println("Invalid command. If you need help, type \"0\" in the command.")
     return 1
 }
 
 fun destroy(): Int {
+    println("<!-- Delete All Records --!>")
     println(
         "Are you sure you want to wipe all records stored in \"expenses.json\" and \"budget.json\"?\n" +
                 "This action cannot be undone. [Enter 1 or \"True\" to proceed, enter 0 or \"False\" to cancel]"
@@ -72,6 +119,7 @@ fun getDate(dateString: String): String {
         deconstructedDate = DateTimeFormatter.ofPattern("dd.MM.yyyy").format(today)
     } else {
         val givenDate = dateString.split("/","\\","-")
+        if (givenDate.size < 3) throw IllegalArgumentException("Given date format is invalid")
         val day = givenDate[0]; val month = givenDate[1]; val year = givenDate[2]
 
         deconstructedDate = "$day.$month.$year"
@@ -107,8 +155,9 @@ fun commandManager(command: String): Int {
         "help", "hp", "0" -> 0
         "read", "rd", "1" -> 1
         "write", "wr", "2" -> 2
-        "tabulate", "tb", "3" -> 3
-        else -> 4
+        "budget", "bg", "3" -> 3
+        "destroy", "ds", "4" -> 4
+        else -> 5
     }
     return cmd
 }

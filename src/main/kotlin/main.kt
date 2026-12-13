@@ -5,10 +5,6 @@ fun exit(): Int {
     return 0
 }
 
-fun pass(): Int {
-    return 1
-}
-
 fun main() {
     var status: Int
     while (true) {
@@ -20,9 +16,9 @@ fun main() {
             0 -> help()
             1 -> read()
             2 -> saveSpending(write(decodeSpending()),expenseFilePath)
-            3 -> pass()
+            3 -> budget()
             4 -> destroy()
-            else -> commandFour()
+            else -> commandFive()
         }
         if (status == 0) break
     }

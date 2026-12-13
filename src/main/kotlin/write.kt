@@ -15,7 +15,7 @@ fun saveSpending(expenses: MutableList<Day>, targetFile: Path): Int {
 }
 
 fun write(days: MutableList<Day>): MutableList<Day> {
-
+    println("<!-- Write Expense for a Given Day --!>")
     fun askAmount(): Int { // ask amount
         var amount: Float
         val amountSen: Int
@@ -49,9 +49,11 @@ fun write(days: MutableList<Day>): MutableList<Day> {
     val day: Day
 
     val indexOfDay = days.indexOfFirst { it.date == deconstructedDate }
-    if (indexOfDay == -1) {
-        day = Day(deconstructedDate, getWeek(""), getYear("") ,0, mutableMapOf())
-    } else { day = days[indexOfDay] }
+    day = if (indexOfDay == -1) {
+        Day(deconstructedDate, getWeek(""), getYear("") ,0, mutableMapOf())
+    } else {
+        days[indexOfDay]
+    }
 
     var amountSen: Int
 

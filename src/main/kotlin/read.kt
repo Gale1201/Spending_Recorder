@@ -16,45 +16,20 @@ fun read(): Int {
 }
 
 fun readWeek(): Int {
+    println("<!-- Read the Expenses and Budget for a Week --!>")
     val days = decodeSpending()
-    val week: String
-    val year: String
+    val budgets = decodeBudget()
 
-    while (true) {
-        println("Please key in one of the following to choose a week:\n" +
-                "A week identifier in the format [MM\\yyyy] where the week identifier is an integer from 1 - 52. [e.g. 16\\2026 means 16th week of 2026] OR\n" +
-                "A date in the format [DD\\MM\\YYYY], at which the week of that given day will be chosen. Entering nothing will default to this week.")
-        val chosenIdentifier = readln()
-        val deconstructedIdentifier = chosenIdentifier.split("/","\\","-")
-
-        when (deconstructedIdentifier.size) {
-            3 -> { //date identifier
-                week = getWeek(chosenIdentifier)
-                year = deconstructedIdentifier[2]
-                break
-            }
-
-            2 -> { //week identifier
-                week = deconstructedIdentifier[0]
-                year = deconstructedIdentifier[1]
-                break
-            }
-
-            1 -> {
-                week = getWeek("")
-                year = getYear("")
-                break
-            }
-
-            else -> {
-                println("Incorrect Identifier. Please try again.\n")
-            }
-        }
-    }
+    val (week, year) = chooseWeek()
 
     val matchingDays = days.filter { (it.week == week) && (it.year == year) }
+    val budgetWeek = budgets.filter { (it.week == week) && (it.year == year) }
+
     var totalSenWeek = 0
     var daysInTheWeek = 0
+    var text: String?
+
+    println("---- Start of Week ${week}/${year}'s Record ----")
 
     for ((date, _, _, totalSen, spending) in matchingDays.reversed()) {
         daysInTheWeek += 1
@@ -69,14 +44,37 @@ fun readWeek(): Int {
         println(text)
     }
 
-    println("The ${week}th week of the Year $year: " +
+    when (budgetWeek.isEmpty()) {
+        true -> {
+            text = "There seem to be no budget set for this week."
+        }
+        false -> {
+            val budget = budgetWeek[0].budgetSen
+            text = "For this week, a budget of RM ${"%.2f".format(budget.toFloat() / 100)} had been allocated."
+            text += if (totalSenWeek > budget) {
+                "\nYou seem to have overspent the said budget by RM ${"%.2f".format(
+                    (totalSenWeek-budget).toFloat()/100)}."
+            } else if (totalSenWeek < budget) {
+                "\nYou have for now spent RM ${"%.2f".format(
+                    (budget-totalSenWeek).toFloat()/100)} less than the given budget."
+            } else {
+                "\nYou spent exactly the same as the given budget."
+            }
+        }
+    }
+
+    println("For the ${week}th week of the Year $year:\n" +
             "Total spending of this week is RM ${"%.2f".format(totalSenWeek.toFloat()/100)}\n" +
-            "Average spending of this week is RM ${"%.2f".format(totalSenWeek.toFloat() / 100 / daysInTheWeek)}\n")
+            "Average spending of this week is RM ${"%.2f".format(totalSenWeek.toFloat() / 100 / daysInTheWeek)}\n" +
+            text +
+            "\n---- End of Week ${week}/${year}'s Record ----"
+    )
 
     return 1
 }
 
 fun readDay(): Int {
+    println("<!-- Read the Expenses for a Day --!>")
     val days = decodeSpending()
     var chosenDay: Day
     var spendingText = ""

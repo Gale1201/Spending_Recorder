@@ -1,6 +1,7 @@
 package main.kotlin
 
 fun help(): Int {
+    println("<!-- Help Center --!>")
     println("Here are the list of command:\n" +
             "\"-1\" OR \"exit\" OR \"ex\"               exit the program\n" +
             "\"0\" OR \"help\" OR \"hp\"                ask for help (this message)\n" +
