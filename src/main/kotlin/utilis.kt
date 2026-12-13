@@ -10,7 +10,8 @@ import kotlinx.serialization.json.Json
 import java.nio.file.Path
 import java.nio.file.Files
 
-val filePath: Path = Path.of("data","expenses.json")
+val expenseFilePath: Path = Path.of("data","expenses.json")
+val budgetFilePath: Path = Path.of("data","budget.json")
 
 @Serializable
 data class Day (
@@ -21,17 +22,46 @@ data class Day (
     var spending: MutableMap<String, Int>,
 )
 
+@Serializable
+data class WeekBudget (
+    val week: String,
+    val year: String,
+    val budgetSen: Int,
+)
+
 fun decodeSpending(): MutableList<Day> {
-    if (!Files.exists(filePath)) {
+    if (!Files.exists(expenseFilePath)) {
         return mutableListOf()
     }
-    val jsonString = Files.readString(filePath)
+    val jsonString = Files.readString(expenseFilePath)
     return Json.decodeFromString(jsonString)
 }
 
 fun commandFour(): Int {
     println("Invalid command. If you need help, type \"0\" in the command.")
     return 1
+}
+
+fun destroy(): Int {
+    println(
+        "Are you sure you want to wipe all records stored in \"expenses.json\" and \"budget.json\"?\n" +
+                "This action cannot be undone. [Enter 1 or \"True\" to proceed, enter 0 or \"False\" to cancel]"
+    )
+    val proceed = readln().lowercase()
+    when (proceed) {
+        "0", "true" -> {
+            return 1
+        }
+        "1", "false" -> {
+            saveSpending(mutableListOf(), expenseFilePath)
+            saveSpending(mutableListOf(), expenseFilePath)
+            return 1
+        }
+        else -> {
+            println("Invalid command. Returning to command prompt.")
+            return 2
+        }
+    }
 }
 
 fun getDate(dateString: String): String {

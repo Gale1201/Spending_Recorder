@@ -19,9 +19,9 @@ fun main() {
             -1 -> exit()
             0 -> help()
             1 -> read()
-            2 -> saveSpending(write(decodeSpending()))
+            2 -> saveSpending(write(decodeSpending()),expenseFilePath)
             3 -> pass()
-            4 -> pass()
+            4 -> destroy()
             else -> commandFour()
         }
         if (status == 0) break

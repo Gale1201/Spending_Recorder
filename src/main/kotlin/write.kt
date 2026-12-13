@@ -1,13 +1,15 @@
 package main.kotlin
 
 import kotlinx.serialization.json.Json
-import java.nio.file.Files
 
-fun saveSpending(expenses: MutableList<Day>): Int {
+import java.nio.file.Files
+import java.nio.file.Path
+
+fun saveSpending(expenses: MutableList<Day>, targetFile: Path): Int {
     val jsonStr = Json.encodeToString(expenses)
 
-    Files.createDirectories(filePath.parent) // if dont exist
-    Files.writeString(filePath, jsonStr)
+    Files.createDirectories(targetFile.parent) // if dont exist
+    Files.writeString(targetFile, jsonStr)
 
     return 1
 }
