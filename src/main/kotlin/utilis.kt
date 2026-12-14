@@ -9,6 +9,7 @@ import kotlinx.serialization.json.Json
 
 import java.nio.file.Path
 import java.nio.file.Files
+import java.io.File
 
 val expenseFilePath: Path = Path.of("data","expenses.json")
 val budgetFilePath: Path = Path.of("data","budget.json")
@@ -160,4 +161,10 @@ fun commandManager(command: String): Int {
         else -> 5
     }
     return cmd
+}
+
+fun checkFile(path: String): Int {
+    val file = File(path)
+    file.createNewFile()
+    return 1
 }

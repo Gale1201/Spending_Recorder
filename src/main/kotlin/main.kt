@@ -7,6 +7,9 @@ fun exit(): Int {
 
 fun main() {
     var status: Int
+    checkFile("expenses.json")
+    checkFile("budget.json")
+
     while (true) {
         println("Enter any command:")
         val cmd = commandManager(readln())
