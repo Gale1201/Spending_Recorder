@@ -1,8 +1,11 @@
 # Spending Recorder
 ## for Windows
+
 ---
+
 Ciallo, this is a spending recorder written in Kotlin that records expenses and budgets over a daily basis. 
 Note: Any value is displayed as 'RM' (Malaysian Ringgit). Currently, there are no features to change the displayed currency. 
+
 ---
 ## For the v1.0 Release: 
 
