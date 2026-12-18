@@ -20,7 +20,15 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Text
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.Image
+import androidx.compose.ui.draw.paint
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.imageResource
+import androidx.compose.ui.res.painterResource
 
 @Composable
 fun RoundedBox(
@@ -29,7 +37,7 @@ fun RoundedBox(
     cornerSize: Int = 16,
     backgroundColour: List<Int> = listOf<Int>(255,255,255),
     borderWidth: Int = 2,
-    borderColor: List<Int> = listOf<Int>(255,255,255),
+    borderColor: List<Color> = listOf(Color(255,255,255)),
     padding: Int = 12,
     alignment: Alignment = Alignment.Center,
     text: List<String> = listOf("",""),
@@ -48,15 +56,22 @@ fun RoundedBox(
         modifier = Modifier
             .size(width = width.dp, height = height.dp)
             .clip(RoundedCornerShape(cornerSize.dp))
-            .background(Color(backgroundColour[0],backgroundColour[1],backgroundColour[2]))
+            //.background(Color(backgroundColour[0],backgroundColour[1],backgroundColour[2]))
             .border(
                 width = borderWidth.dp,
-                color = Color(borderColor[0],borderColor[1],borderColor[2]),
+                brush = Brush.linearGradient(colors = borderColor),
                 shape = RoundedCornerShape(cornerSize.dp)
             )
             .padding(padding.dp),
         contentAlignment = alignment
     ) {
+        Image(
+            ImageBitmap.imageResource(R.drawable.budgetbg),
+            null,
+            filterQuality = FilterQuality.None,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.matchParentSize()
+        )
         Column {
             Box(contentAlignment = Alignment.BottomCenter) {
                 Text(

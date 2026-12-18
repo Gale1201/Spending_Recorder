@@ -1,5 +1,7 @@
 [versions]
 agp = "9.5.3"
+androidxComposeBom = "2024.10.00"
+composeBomVersion = "2026.12.00"
 coreKtx = "1.19.1"
 junit = "4.13.2"
 junitVersion = "1.1.5"
@@ -10,6 +12,8 @@ kotlin = "2.2.10"
 composeBom = "2026.02.01"
 
 [libraries]
+androidx-compose-bom-v20241000 = { module = "androidx.compose:compose-bom", version.ref = "androidxComposeBom" }
+androidx-compose-bom-v20261200 = { module = "androidx.compose:compose-bom", version.ref = "composeBomVersion" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }

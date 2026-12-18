@@ -34,6 +34,11 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
+            val gradientCol = listOf<Color>(
+                Color(70,70,170),
+                Color(58, 58, 190),
+                Color(50,50,220)
+            )
             A1K2SpendingRecorderTheme {
                 Column(
                     modifier = Modifier.padding(5.dp)
@@ -42,9 +47,9 @@ class MainActivity : ComponentActivity() {
                     RoundedBox(
                         width = 150,
                         height = 60,
-                        backgroundColour = listOf(70,70,160),
-                        borderColor = listOf(50,50,220),
-                        borderWidth = 1,
+                        backgroundColour = listOf(70,70,170),
+                        borderColor = gradientCol,
+                        borderWidth = 3,
                         padding = 3,
                         alignment = Alignment.BottomStart,
                         text = listOf("Budget Left This Week: ", "RM 180.00"),
@@ -69,6 +74,11 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
 @Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
+    val gradientCol = listOf<Color>(
+        Color(70,70,170),
+        Color(90, 90, 240),
+        Color(190,190,255)
+    )
     A1K2SpendingRecorderTheme {
         Column(
             modifier = Modifier.padding(5.dp)
@@ -78,8 +88,8 @@ fun GreetingPreview() {
                 width = 150,
                 height = 60,
                 backgroundColour = listOf(70,70,160),
-                borderColor = listOf(50,50,220),
-                borderWidth = 1,
+                borderColor = gradientCol,
+                borderWidth = 3,
                 padding = 3,
                 alignment = Alignment.BottomStart,
                 text = listOf("Budget Left This Week: ", "RM 180.00"),
@@ -87,6 +97,11 @@ fun GreetingPreview() {
                     Modifier.padding(horizontal = 10.dp).height(16.dp).width(100.dp),
                     Modifier.padding(horizontal = 10.dp).height(24.dp))
             )
+            Box(
+               modifier = Modifier.width(150.dp).height(30.dp)
+            ) {
+
+            }
         }
     }
 }
