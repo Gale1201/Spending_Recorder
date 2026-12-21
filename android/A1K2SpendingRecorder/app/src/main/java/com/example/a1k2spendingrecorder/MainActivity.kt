@@ -14,6 +14,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -36,26 +37,27 @@ class MainActivity : ComponentActivity() {
         setContent {
             val gradientCol = listOf<Color>(
                 Color(70,70,170),
-                Color(58, 58, 190),
-                Color(50,50,220)
+                Color(90, 90, 240),
+                Color(190,190,255)
             )
             A1K2SpendingRecorderTheme {
+                Box(modifier = Modifier.fillMaxSize().background(Color(170,170,170)))
                 Column(
-                    modifier = Modifier.padding(5.dp)
+                    modifier = Modifier.padding(16.dp)
                 ) {
                     Greeting("World")
+
                     RoundedBox(
-                        width = 150,
-                        height = 60,
-                        backgroundColour = listOf(70,70,170),
+                        height = 160,
                         borderColor = gradientCol,
                         borderWidth = 3,
                         padding = 3,
-                        alignment = Alignment.BottomStart,
+                        alignment = Alignment.BottomCenter,
                         text = listOf("Budget Left This Week: ", "RM 180.00"),
                         textModifier = listOf(
-                            Modifier.padding(horizontal = 10.dp).height(16.dp).width(100.dp),
-                            Modifier.padding(horizontal = 10.dp).height(24.dp))
+                            Modifier.padding(horizontal = 10.dp).height(20.dp).width(250.dp),
+                            Modifier.padding(horizontal = 10.dp).height(32.dp)
+                        )
                     )
                 }
             }
@@ -80,28 +82,24 @@ fun GreetingPreview() {
         Color(190,190,255)
     )
     A1K2SpendingRecorderTheme {
+        Box(modifier = Modifier.fillMaxSize().background(Color(170,170,170)))
         Column(
-            modifier = Modifier.padding(5.dp)
+            modifier = Modifier.padding(16.dp)
         ) {
             Greeting("World")
+
             RoundedBox(
-                width = 150,
-                height = 60,
-                backgroundColour = listOf(70,70,160),
+                height = 160,
                 borderColor = gradientCol,
                 borderWidth = 3,
                 padding = 3,
-                alignment = Alignment.BottomStart,
+                alignment = Alignment.BottomCenter,
                 text = listOf("Budget Left This Week: ", "RM 180.00"),
                 textModifier = listOf(
-                    Modifier.padding(horizontal = 10.dp).height(16.dp).width(100.dp),
-                    Modifier.padding(horizontal = 10.dp).height(24.dp))
+                    Modifier.padding(horizontal = 10.dp).height(20.dp).width(250.dp),
+                    Modifier.padding(horizontal = 10.dp).height(32.dp)
+                )
             )
-            Box(
-               modifier = Modifier.width(150.dp).height(30.dp)
-            ) {
-
-            }
         }
     }
 }

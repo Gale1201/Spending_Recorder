@@ -23,6 +23,8 @@ import androidx.compose.material3.Text
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.ui.draw.paint
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
@@ -32,10 +34,8 @@ import androidx.compose.ui.res.painterResource
 
 @Composable
 fun RoundedBox(
-    width: Int = 200,
-    height: Int = 100,
+    height: Int,
     cornerSize: Int = 16,
-    backgroundColour: List<Int> = listOf<Int>(255,255,255),
     borderWidth: Int = 2,
     borderColor: List<Color> = listOf(Color(255,255,255)),
     padding: Int = 12,
@@ -45,18 +45,18 @@ fun RoundedBox(
     textColor: List<List<Int>> = listOf(listOf<Int>(255,255,255),listOf<Int>(255,255,255)),
     @SuppressLint("ModifierParameter") textModifier: List<Modifier> = listOf(Modifier, Modifier),
     autoSize: List<TextAutoSize> = listOf(TextAutoSize.StepBased(
-        minFontSize = 4.sp,
-        maxFontSize = 8.sp,
+        minFontSize = 12.sp,
+        maxFontSize = 20.sp,
     ), TextAutoSize.StepBased(
-        minFontSize = 8.sp,
-        maxFontSize = 16.sp,
+        minFontSize = 24.sp,
+        maxFontSize = 40.sp,
     )),
     ) {
     Box (
         modifier = Modifier
-            .size(width = width.dp, height = height.dp)
+            .fillMaxWidth()
+            .height(height.dp)
             .clip(RoundedCornerShape(cornerSize.dp))
-            //.background(Color(backgroundColour[0],backgroundColour[1],backgroundColour[2]))
             .border(
                 width = borderWidth.dp,
                 brush = Brush.linearGradient(colors = borderColor),
@@ -73,22 +73,31 @@ fun RoundedBox(
             modifier = Modifier.matchParentSize()
         )
         Column {
-            Box(contentAlignment = Alignment.BottomCenter) {
-                Text(
-                    text[0],
-                    textAlign = textAlignment[0],
-                    autoSize = autoSize[0],
-                    color = Color(textColor[0][0], textColor[0][1], textColor[0][2]),
-                    modifier = textModifier[0]
-                )
-            }
+            Text(
+                text[0],
+                textAlign = textAlignment[0],
+                autoSize = autoSize[0],
+                color = Color(textColor[0][0], textColor[0][1], textColor[0][2]),
+                modifier = textModifier[0]
+            )
             Text(text[1],
                 textAlign = textAlignment[1],
                 autoSize = autoSize[1],
                 color = Color(textColor[1][0],textColor[1][1],textColor[1][2]),
                 modifier = textModifier[1]
             )
-
+            BarProgress(
+                120f,
+                180f,
+                40,
+                12,
+                12,
+                2,
+                listOf(
+                    Color(255,255,255,170),
+                    Color(0,0,0)
+                )
+            )
         }
     }
 }
